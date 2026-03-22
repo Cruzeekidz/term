@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ข้อกำหนดและเงื่อนไข | Cruzee Thailand</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Sarabun:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange: #FF6B2B;
+      --orange-light: #FF8F5E;
+      --navy: #1A2B4A;
+      --navy-light: #2C3E5D;
+      --cream: #FFF9F5;
+      --gray: #6B7A90;
+      --border: #E8EDF5;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      line-height: 1.8;
+    }
+
+    header {
+      background: var(--navy);
+      padding: 24px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(26,43,74,0.3);
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-mark {
+      width: 44px; height: 44px;
+      background: var(--orange);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg { width: 26px; height: 26px; fill: white; }
+
+    .header-text h1 {
+      font-family: 'Kanit', sans-serif;
+      font-size: 18px; font-weight: 600;
+      color: white; letter-spacing: 0.02em;
+    }
+
+    .header-text p { font-size: 13px; color: rgba(255,255,255,0.55); font-weight: 300; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      padding: 56px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: rgba(255,107,43,0.08);
+      border-radius: 50%;
+      top: -100px; right: -120px;
+    }
+
+    .hero h2 {
+      font-family: 'Kanit', sans-serif;
+      font-size: 32px; font-weight: 600;
+      color: white; margin-bottom: 10px;
+      position: relative; z-index: 1;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.75);
+      font-size: 15px;
+      position: relative; z-index: 1;
+      max-width: 520px; margin: 0 auto;
+    }
+
+    .updated-badge {
+      display: inline-block;
+      margin-top: 18px;
+      background: rgba(255,107,43,0.25);
+      border: 1px solid rgba(255,107,43,0.5);
+      color: #FFB899;
+      font-size: 13px;
+      padding: 5px 16px;
+      border-radius: 20px;
+      position: relative; z-index: 1;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* SMS Highlight Box - most important for Twilio */
+    .sms-compliance {
+      background: white;
+      border: 2px solid var(--orange);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .sms-compliance-badge {
+      position: absolute;
+      top: -14px; left: 28px;
+      background: var(--orange);
+      color: white;
+      font-family: 'Kanit', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 4px 16px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .sms-compliance h3 {
+      font-family: 'Kanit', sans-serif;
+      font-size: 20px;
+      color: var(--navy);
+      margin-bottom: 20px;
+      padding-top: 8px;
+    }
+
+    .sms-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .sms-grid { grid-template-columns: 1fr; }
+      .hero h2 { font-size: 24px; }
+    }
+
+    .sms-item {
+      background: #FFF4EE;
+      border: 1px solid #FFD4BE;
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .sms-item .label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      font-family: 'Kanit', sans-serif;
+    }
+
+    .sms-item p {
+      font-size: 15px;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .opt-out-box {
+      background: var(--navy);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-top: 4px;
+    }
+
+    .opt-out-box p {
+      color: rgba(255,255,255,0.85);
+      font-size: 15px;
+      margin: 0;
+      line-height: 1.9;
+    }
+
+    .opt-out-box strong {
+      color: white;
+      background: var(--orange);
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-family: 'Kanit', sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    /* TOC */
+    .toc {
+      background: white;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--orange);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 48px;
+    }
+
+    .toc-title {
+      font-family: 'Kanit', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+
+    .toc ol { padding-left: 20px; }
+    .toc li { margin: 6px 0; }
+    .toc a { color: var(--navy-light); text-decoration: none; font-size: 15px; transition: color 0.2s; }
+    .toc a:hover { color: var(--orange); }
+
+    section {
+      margin-bottom: 44px;
+      scroll-margin-top: 90px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .section-num {
+      width: 36px; height: 36px;
+      background: var(--orange);
+      color: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Kanit', sans-serif;
+      font-size: 15px; font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    h3 { font-family: 'Kanit', sans-serif; font-size: 20px; font-weight: 500; color: var(--navy); }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+    }
+
+    p { font-size: 15.5px; color: #3D4F6A; margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul, ol { padding-left: 20px; margin: 10px 0 14px; }
+    li { font-size: 15.5px; color: #3D4F6A; margin: 7px 0; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    .contact-item {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+
+    .contact-icon {
+      width: 38px; height: 38px;
+      background: #FFF0E8;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 18px;
+    }
+
+    .contact-item h4 { font-family: 'Kanit', sans-serif; font-size: 14px; font-weight: 500; color: var(--gray); margin-bottom: 4px; }
+    .contact-item p { font-size: 15px; color: var(--navy); margin: 0; }
+    .contact-item a { color: var(--orange); text-decoration: none; }
+    .contact-item a:hover { text-decoration: underline; }
+
+    hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 13.5px;
+    }
+
+    footer strong { color: white; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="8" r="3.5"/>
+        <ellipse cx="12" cy="17" rx="6" ry="3"/>
+        <circle cx="6" cy="14" r="2.5" opacity=".7"/>
+        <circle cx="18" cy="14" r="2.5" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>Cruzee Thailand</h1>
+      <p>ข้อกำหนดและเงื่อนไข · Terms and Conditions</p>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <h2>ข้อกำหนดและเงื่อนไขการใช้บริการ</h2>
+  <p>Terms and Conditions for Cruzee Thailand Event Registration & SMS Messaging Service</p>
+  <span class="updated-badge">อัปเดตล่าสุด: มีนาคม 2569 (March 2026)</span>
+</div>
+
+<main>
+
+  <!-- SMS Compliance Block (Twilio Required) -->
+  <div class="sms-compliance">
+    <div class="sms-compliance-badge">📱 SMS Messaging Program</div>
+    <h3>ข้อมูลโปรแกรม SMS</h3>
+
+    <div class="sms-grid">
+      <div class="sms-item">
+        <div class="label">Program Name</div>
+        <p>Cruzee Thailand Event Registration & Notification Service</p>
+      </div>
+      <div class="sms-item">
+        <div class="label">Program Description</div>
+        <p>ส่ง OTP / PIN สำหรับเข้าสู่ระบบ และการแจ้งเตือนกิจกรรม Balance Bike สำหรับผู้ปกครองที่ลงทะเบียนผ่าน ready-go.fun</p>
+      </div>
+      <div class="sms-item">
+        <div class="label">Message Frequency</div>
+        <p>ข้อความจะถูกส่งเฉพาะเมื่อมีการร้องขอ OTP หรือมีการเปลี่ยนแปลงสำคัญที่เกี่ยวกับกิจกรรมที่ลงทะเบียน — <strong>ไม่เกิน 5 ข้อความต่อกิจกรรม</strong></p>
+      </div>
+      <div class="sms-item">
+        <div class="label">Message & Data Rates</div>
+        <p>Cruzee Thailand <strong>ไม่คิดค่าบริการ</strong>สำหรับ SMS ที่ส่งออก อย่างไรก็ตาม <strong>ค่าบริการข้อความและข้อมูลจากผู้ให้บริการเครือข่ายของคุณอาจมีผลบังคับใช้</strong> (Message and data rates may apply)</p>
+      </div>
+    </div>
+
+    <div class="opt-out-box">
+      <p>
+        🔴 &nbsp;หากต้องการ <strong>ยกเลิก</strong> การรับ SMS ตอบกลับ <strong>STOP</strong> ได้ทุกเมื่อ
+        &nbsp;·&nbsp;
+        🔵 &nbsp;หากต้องการ <strong>ความช่วยเหลือ</strong> ตอบกลับ <strong>HELP</strong>
+        &nbsp;·&nbsp;
+        หรือติดต่อเราที่ <strong>084-289-9398</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-title">สารบัญ</div>
+    <ol>
+      <li><a href="#s1">การยอมรับข้อกำหนด</a></li>
+      <li><a href="#s2">บริการและโปรแกรมของเรา</a></li>
+      <li><a href="#s3">การลงทะเบียนและบัญชีผู้ใช้</a></li>
+      <li><a href="#s4">การชำระเงินและนโยบายการคืนเงิน</a></li>
+      <li><a href="#s5">ข้อจำกัดความรับผิด</a></li>
+      <li><a href="#s6">ทรัพย์สินทางปัญญา</a></li>
+      <li><a href="#s7">การเปลี่ยนแปลงข้อกำหนด</a></li>
+      <li><a href="#s8">ติดต่อและสนับสนุน</a></li>
+    </ol>
+  </div>
+
+  <!-- Section 1 -->
+  <section id="s1">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h3>การยอมรับข้อกำหนด</h3>
+    </div>
+    <div class="card">
+      <p>การใช้บริการของ Cruzee Thailand ไม่ว่าจะผ่านเว็บไซต์ www.cruzeethailand.com ระบบลงทะเบียน ready-go.fun หรือช่องทางการสื่อสารใดๆ ถือว่าคุณได้อ่าน เข้าใจ และยอมรับข้อกำหนดและเงื่อนไขฉบับนี้แล้ว</p>
+      <p>หากคุณไม่เห็นด้วยกับข้อกำหนดใดๆ กรุณาหยุดใช้บริการของเรา</p>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section id="s2">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h3>บริการและโปรแกรมของเรา</h3>
+    </div>
+    <div class="card">
+      <p>Cruzee Thailand จัดกิจกรรม Balance Bike สำหรับเด็กอายุ 2–10 ปี โดยมุ่งเน้นการพัฒนาทักษะ Executive Function (EF) ผ่านกิจกรรมที่สนุกสนานและท้าทาย บริการของเราประกอบด้วย:</p>
+      <ul>
+        <li>การจัดกิจกรรมและการแข่งขัน Balance Bike ตามศูนย์การค้าและสถานที่ต่างๆ</li>
+        <li>ระบบลงทะเบียนออนไลน์ผ่าน ready-go.fun</li>
+        <li>การแจ้งเตือนและสื่อสารผ่าน SMS, LINE และ Facebook</li>
+        <li>เนื้อหาและบทความเกี่ยวกับการเลี้ยงดูเด็กเชิงบวก</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section id="s3">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h3>การลงทะเบียนและบัญชีผู้ใช้</h3>
+    </div>
+    <div class="card">
+      <p>เมื่อลงทะเบียนผ่านระบบของเรา คุณรับรองว่าข้อมูลที่ให้ไว้มีความถูกต้องและเป็นปัจจุบัน คุณรับผิดชอบต่อการรักษาความปลอดภัยของบัญชีและรหัสผ่านของคุณ</p>
+      <p>รหัส OTP / PIN ที่ส่งทาง SMS มีอายุการใช้งานจำกัดและใช้ได้ครั้งเดียว กรุณาอย่าแบ่งปันรหัสกับผู้อื่น</p>
+    </div>
+  </section>
+
+  <!-- Section 4 -->
+  <section id="s4">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h3>การชำระเงินและนโยบายการคืนเงิน</h3>
+    </div>
+    <div class="card">
+      <p>ค่าสมัครเข้าร่วมกิจกรรมจะแสดงอย่างชัดเจนในหน้าลงทะเบียนของแต่ละกิจกรรม การชำระเงินถือว่าสมบูรณ์เมื่อได้รับการยืนยันจากระบบ</p>
+      <p>นโยบายการคืนเงินขึ้นอยู่กับแต่ละกิจกรรม โดยจะระบุเงื่อนไขการยกเลิกและการคืนเงินไว้ในหน้าลงทะเบียนของกิจกรรมนั้นๆ หากมีข้อสงสัยกรุณาติดต่อเราโดยตรง</p>
+    </div>
+  </section>
+
+  <!-- Section 5 -->
+  <section id="s5">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h3>ข้อจำกัดความรับผิด</h3>
+    </div>
+    <div class="card">
+      <p>Cruzee Thailand จัดเตรียมมาตรการความปลอดภัยที่เหมาะสมในทุกกิจกรรม อย่างไรก็ตาม ผู้ปกครองหรือผู้ดูแลมีหน้าที่รับผิดชอบในการดูแลบุตรหลานตลอดเวลาที่เข้าร่วมกิจกรรม</p>
+      <p>เราไม่รับผิดชอบต่อความสูญหายหรือเสียหายที่เกิดจากการใช้บริการในทางที่ผิด หรือเหตุการณ์ที่อยู่นอกเหนือการควบคุมของเรา</p>
+    </div>
+  </section>
+
+  <!-- Section 6 -->
+  <section id="s6">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h3>ทรัพย์สินทางปัญญา</h3>
+    </div>
+    <div class="card">
+      <p>เนื้อหา รูปภาพ โลโก้ และสื่อต่างๆ ของ Cruzee Thailand เป็นทรัพย์สินของเราและได้รับการคุ้มครองตามกฎหมายทรัพย์สินทางปัญญา ห้ามนำไปใช้โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร</p>
+    </div>
+  </section>
+
+  <!-- Section 7 -->
+  <section id="s7">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <h3>การเปลี่ยนแปลงข้อกำหนด</h3>
+    </div>
+    <div class="card">
+      <p>Cruzee Thailand ขอสงวนสิทธิ์ในการแก้ไขข้อกำหนดและเงื่อนไขได้ตลอดเวลา การเปลี่ยนแปลงสำคัญจะแจ้งให้ทราบผ่านช่องทางการสื่อสารของเรา การใช้บริการต่อไปหลังจากการเปลี่ยนแปลงถือว่าคุณยอมรับข้อกำหนดใหม่</p>
+    </div>
+  </section>
+
+  <!-- Section 8 - Contact & Support -->
+  <section id="s8">
+    <div class="section-header">
+      <div class="section-num">8</div>
+      <h3>ติดต่อและสนับสนุน</h3>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="contact-icon">🏢</div>
+        <div>
+          <h4>บริษัท</h4>
+          <p>Cruzee Thailand</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🌐</div>
+        <div>
+          <h4>เว็บไซต์</h4>
+          <p><a href="https://www.cruzeethailand.com" target="_blank">www.cruzeethailand.com</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>โทรศัพท์ (Support)</h4>
+          <p><a href="tel:0842899398">084-289-9398</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💬</div>
+        <div>
+          <h4>LINE Official</h4>
+          <p><a href="http://line.me/ti/p/%40cruzeekidz" target="_blank">@cruzeekidz</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📘</div>
+        <div>
+          <h4>Facebook</h4>
+          <p><a href="https://www.facebook.com/cruzee.th" target="_blank">cruzee.th</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr />
+
+  <p style="font-size:14px; color: var(--gray); text-align:center;">
+    ข้อกำหนดนี้อยู่ภายใต้กฎหมายไทย · การใช้บริการถือว่ายอมรับข้อกำหนดฉบับนี้
+  </p>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 <strong>Cruzee Thailand</strong> · All rights reserved · ข้อกำหนดและเงื่อนไข</p>
+</footer>
+
+</body>
+</html>
